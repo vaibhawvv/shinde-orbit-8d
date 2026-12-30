@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Shinde Orbit 8D v2",
+  "version": "2.1.0",
+  "description": "Hear any YouTube video in 8D. Use headphones.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Shinde Orbit 8D v2" },
+  "background": { "service_worker": "background.js" },
+  "web_accessible_resources": [{
+    "resources": ["popup.html", "popup.js"],
+    "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*"]
+  }],
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
